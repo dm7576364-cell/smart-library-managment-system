@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>BDU Smart Library</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+    <header>
+        <h1>BDU Smart Library</h1>
+        <p>Welcome to Bahir Dar University Smart Library</p>
+    </header>
+
+    <main>
+        <h2>Library Management System</h2>
+
+        <button onclick="studentLogin()">Student Login</button>
+
+        <button onclick="adminLogin()">Admin Login</button>
+
+        <button onclick="register()">Student Registration</button>
+
+        <div id="loginForm" style="display:none;">
+            <h2>Student Login</h2>
+
+            <input type="text" id="studentID" placeholder="Student ID">
+
+            <input type="password" id="password" placeholder="Password">
+
+            <button onclick="loginStudent()">Login</button>
+        </div>
+
+        <div id="studentDashboard" style="display:none;">
+            <h2>Student Dashboard</h2>
+            <p>Welcome to BDU Smart Library!</p>
+            <button onclick="logout()">Logout</button>
+        </div>
+
+    </main>
+
+    <script src="script.js"></script>
+</body>
+</html>
