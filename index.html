@@ -1,8 +1,10 @@
 <!DOCTYPE html>
-<html>
+<html lang="en">
 <head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
     <title>BDU Smart Library</title>
-     <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="Style.css">
 </head>
 
 <body>
@@ -15,30 +17,105 @@
     <main>
         <h2>Library Management System</h2>
 
-        <button onclick="studentLogin()">Student Login</button>
+        <!-- HOME -->
+        <div id="home">
+            <button onclick="studentLogin()">Student Login</button>
+            <button onclick="adminLogin()">Admin Login</button>
+            <button onclick="register()">Student Registration</button>
+        </div>
 
-        <button onclick="adminLogin()">Admin Login</button>
+        <p id="status" class="status"></p>
 
-        <button onclick="register()">Student Registration</button>
-
+        <!-- STUDENT LOGIN -->
         <div id="loginForm" style="display:none;">
             <h2>Student Login</h2>
-
-            <input type="text" id="studentID" placeholder="Student ID">
-
+            <input type="text" id="studentID" placeholder="Student ID (e.g. 5001)">
             <input type="password" id="password" placeholder="Password">
-
             <button onclick="loginStudent()">Login</button>
         </div>
 
-        <div id="studentDashboard" style="display:none;">
-            <h2>Student Dashboard</h2>
-            <p>Welcome to BDU Smart Library!</p>
-            <button onclick="logout()">Logout</button>
+        <!-- ADMIN LOGIN -->
+        <div id="adminLoginForm" style="display:none;">
+            <h2>Admin Login</h2>
+            <input type="text" id="adminUser" placeholder="Admin username">
+            <input type="password" id="adminPass" placeholder="Admin password">
+            <button onclick="loginAdmin()">Login</button>
         </div>
 
+        <!-- REGISTRATION -->
+        <div id="registerForm" style="display:none;">
+            <h2>Student Registration</h2>
+            <input type="text" id="regName" placeholder="Full name">
+            <input type="text" id="regPhone" placeholder="Phone number">
+            <input type="password" id="regPass" placeholder="Choose a password">
+            <button onclick="registerStudent()">Register</button>
+        </div>
+
+        <!-- STUDENT DASHBOARD -->
+        <div id="studentDashboard" style="display:none;">
+            <h2>Student Dashboard</h2>
+            <p id="studentWelcome">Welcome to BDU Smart Library!</p>
+
+            <h3>Books</h3>
+            <input type="text" id="studentSearch" placeholder="Search by ID, title, author or category" oninput="renderStudentBooks()">
+            <div class="table-wrap"><table id="studentBooks"></table></div>
+
+            <h3>My borrowed books</h3>
+            <div class="table-wrap"><table id="myLoans"></table></div>
+
+            <button class="secondary" onclick="logout()">Logout</button>
+        </div>
+
+        <!-- ADMIN DASHBOARD -->
+        <div id="adminDashboard" style="display:none;">
+            <h2>Admin Dashboard</h2>
+
+            <div class="tabs">
+                <button onclick="showTab('tabBooks')">Books</button>
+                <button onclick="showTab('tabMembers')">Members</button>
+                <button onclick="showTab('tabLoans')">Borrow / Return</button>
+            </div>
+
+            <!-- Books tab -->
+            <div id="tabBooks" class="tab">
+                <h3 id="bookFormTitle">Add Book</h3>
+                <input type="hidden" id="editBookId">
+                <input type="text" id="bookTitle" placeholder="Title">
+                <input type="text" id="bookAuthor" placeholder="Author">
+                <input type="text" id="bookCategory" placeholder="Category">
+                <input type="number" id="bookQty" placeholder="Quantity" min="1">
+                <button onclick="saveBook()">Save Book</button>
+                <button class="secondary" onclick="resetBookForm()">Clear</button>
+
+                <h3>All Books</h3>
+                <input type="text" id="adminSearch" placeholder="Search by ID, title, author or category" oninput="renderAdminBooks()">
+                <div class="table-wrap"><table id="adminBooks"></table></div>
+            </div>
+
+            <!-- Members tab -->
+            <div id="tabMembers" class="tab" style="display:none;">
+                <h3>Registered Members</h3>
+                <div class="table-wrap"><table id="adminMembers"></table></div>
+            </div>
+
+            <!-- Loans tab -->
+            <div id="tabLoans" class="tab" style="display:none;">
+                <h3>Borrow or Return a Book</h3>
+                <input type="number" id="loanBookId" placeholder="Book ID (e.g. 1001)">
+                <input type="number" id="loanMemberId" placeholder="Member ID (e.g. 5001)">
+                <button onclick="adminBorrow()">Borrow</button>
+                <button onclick="adminReturn()">Return</button>
+
+                <h3>Active Loans</h3>
+                <div class="table-wrap"><table id="adminLoans"></table></div>
+            </div>
+
+            <button class="secondary" onclick="logout()">Logout</button>
+        </div>
     </main>
 
-    <script src="script.js"></script>
+    <script src="library-api.js"></script>
+    <script src="library.js"></script>
+    <script src="Script.js"></script>
 </body>
 </html>
