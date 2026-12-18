@@ -1,0 +1,29 @@
+name: Build WebAssembly
+
+on:
+  push:
+    paths:
+      - "library_web.cpp"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: mymindstorm/setup-emsdk@v14
+
+      - name: Compile C++ to WebAssembly
+        run: emcc library_web.cpp -o library.js -O2 -s EXPORTED_RUNTIME_METHODS=ccall,cwrap -s ALLOW_MEMORY_GROWTH=1
+
+      - name: Commit library.js and library.wasm
+        run: |
+          git config user.name "github-actions"
+          git config user.email "github-actions@users.noreply.github.com"
+          git add library.js library.wasm
+          git commit -m "Build WebAssembly" || echo "No changes"
+          git push
